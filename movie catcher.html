@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>動画チャンネル</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .video-item { margin-bottom: 30px; }
+    .video-item h2 { margin: 5px 0; }
+    input { margin-bottom: 20px; padding: 5px; width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>動画一覧</h1>
+  <input type="text" id="searchBox" placeholder="動画を検索...">
+  <div id="videoList">
+    <!-- Apps Script がここに動画アイテムを自動生成 -->
+    <div class="video-item">
+      <h2>example_video.mp4</h2>
+      <video width="640" height="360" controls poster="example_video_thumb.png">
+        <source src="https://drive.google.com/uc?export=download&id=動画ファイルID" type="video/mp4">
+      </video>
+    </div>
+    <!-- 新しい動画が追加されると自動でここに追加 -->
+  </div>
+  <script>
+    const searchBox = document.getElementById('searchBox');
+    const videos = document.querySelectorAll('.video-item');
+    searchBox.addEventListener('input', () => {
+      const query = searchBox.value.toLowerCase();
+      videos.forEach(video => {
+        const title = video.querySelector('h2').textContent.toLowerCase();
+        video.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
